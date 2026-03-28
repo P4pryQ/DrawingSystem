@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="drawingSystem.MainPage"
+             Title="System losowania osób do odpowiedzi">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10">
+
+            <Entry x:Name="ClassNameEntry" 
+                   Placeholder="Wpisz nazwę klasy (np. 1A)" 
+                   TextChanged="OnClassNameChanged" />
+
+            <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                <Button Text="Wczytaj Klasę" 
+                        Clicked="OnLoadClassClicked" 
+                        StyleClass="action-button" 
+                        BackgroundColor="#5F19FA"/>
+
+                <Button Text="Zapisz Klasę" 
+                        Clicked="OnSaveClassClicked" 
+                        StyleClass="action-button,save-btn" 
+                        BackgroundColor="Green"/>
+            </HorizontalStackLayout>
+
+            <BoxView />
+            <Entry x:Name="StudentNameEntry" 
+                   Placeholder="Imię i nazwisko ucznia" />
+
+            <Button Text="Dodaj do listy" 
+                    Clicked="OnAddStudentClicked" 
+                    StyleClass="action-button" />
+
+            <CollectionView x:Name="StudentsCollectionView" 
+                            HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="10" Padding="10">
+                            <Label Text="{Binding Name}" 
+                                   StyleClass="student-row-text" 
+                                   VerticalOptions="Center" 
+                                   WidthRequest="220" />
+
+                            <Button Text="EDYTUJ" 
+                                    Clicked="OnEditStudentClicked" 
+                                    CommandParameter="{Binding .}" 
+                                    BackgroundColor="grey"/>       
+
+                            <Button Text="USUŃ" 
+                                    Clicked="OnDeleteStudentClicked" 
+                                    CommandParameter="{Binding .}" 
+                                    StyleClass="delete-btn"
+                                    BackgroundColor="red"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <BoxView />
+            <Button Text="WYLOSUJ UCZNIA" 
+                    Clicked="OnRandomStudentClicked" 
+                    StyleClass="action-button" 
+                    BackgroundColor="#8e44ad" />
+
+            <Label x:Name="ResultLabel" 
+                   Text="" 
+                   FontAttributes="Bold" 
+                   FontSize="20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
